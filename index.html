@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIYUSH — Minimal Rent &amp; Buy Performance Cars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient low-contrast neon motion canvas -->
+  <canvas id="neonMotionCanvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Piyush Cars Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PIYUSH</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#fleet">Fleet</a>
+        <a href="#motion">Motion</a>
+        <a href="#how">Process</a>
+      </nav>
+
+      <div class="mode-switch" role="group" aria-label="Service mode">
+        <button type="button" class="mode-btn is-active" data-mode="rent">Rent</button>
+        <button type="button" class="mode-btn" data-mode="buy">Buy</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero with Live Automotive Video Animation -->
+    <section class="hero">
+      <div class="hero-media">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="assets/cars/porsche-911-gt3.jpg"
+        >
+          <source src="assets/video/tokyo-drive.webm" type="video/webm" />
+        </video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow">Curated Performance &amp; Electric Fleet</p>
+        <h1>Drive tonight.<br />Own tomorrow.</h1>
+        <p class="hero-sub">
+          Real iconic machines available for effortless daily rental or direct acquisition.
+          Minimal process, transparent pricing.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#fleet" class="btn btn-neon">Explore Fleet</a>
+          <button type="button" id="openQuickInquiry" class="btn btn-soft">Quick Reserve</button>
+        </div>
+
+        <!-- Subtle Video Reel Controls -->
+        <div class="video-bar">
+          <div class="video-clips" role="group" aria-label="Hero video reel">
+            <button type="button" class="clip-pill is-active" data-clip="tokyo">01 · Night Cruise</button>
+            <button type="button" class="clip-pill" data-clip="fpv">02 · FPV Pursuit</button>
+          </div>
+          <button type="button" id="videoToggleBtn" class="video-toggle" aria-label="Pause background video">
+            Pause Motion
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet" class="section fleet-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Real Machines</p>
+            <h2>Selected Fleet</h2>
+          </div>
+
+          <div class="fleet-controls">
+            <div class="filter-pills" role="group" aria-label="Filter by body style">
+              <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+              <button type="button" class="filter-pill" data-filter="Coupe">Coupe</button>
+              <button type="button" class="filter-pill" data-filter="Electric">Electric</button>
+              <button type="button" class="filter-pill" data-filter="Supercar">Supercar</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="fleetGrid" class="fleet-grid"></div>
+      </div>
+    </section>
+
+    <!-- Dedicated Video Animation Showcase -->
+    <section id="motion" class="section motion-section">
+      <div class="container">
+        <div class="motion-card">
+          <div class="motion-copy">
+            <p class="eyebrow">Live Video Reel</p>
+            <h2>Pure road presence.</h2>
+            <p>
+              Every vehicle is inspected, detailed, and ready for immediate handover.
+              Switch reels to preview our fleet in motion.
+            </p>
+            <div class="motion-reel-switch">
+              <button type="button" class="reel-btn is-active" data-reel="fpv">
+                <span>FPV Track Run</span>
+                <small>Ferrari · Aerial Chase</small>
+              </button>
+              <button type="button" class="reel-btn" data-reel="tokyo">
+                <span>City After Dark</span>
+                <small>Porsche · Urban Motion</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="motion-player-wrap">
+            <video
+              id="showcaseVideo"
+              class="showcase-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="assets/cars/lamborghini-huracan.jpg"
+            >
+              <source src="assets/video/fpv-ferrari.webm" type="video/webm" />
+            </video>
+            <div class="motion-scanline" aria-hidden="true"></div>
+            <div class="motion-badge">LIVE MOTION · LOOP</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Process Section -->
+    <section id="how" class="section process-section">
+      <div class="container">
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <h3>Choose Rent or Buy</h3>
+            <p>Toggle seamlessly between daily driving rates and direct ownership pricing.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <h3>Select Your Car</h3>
+            <p>Browse real vehicles with verified specs, mileage, and instant availability.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <h3>Concierge Handover</h3>
+            <p>Confirm dates or purchase terms in seconds with doorstep delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PIYUSH</span>
+      </div>
+      <p class="footer-note">Minimal Rent &amp; Buy Garage · Real Cars</p>
+    </div>
+  </footer>
+
+  <!-- Minimal Reservation / Purchase Modal -->
+  <div id="carModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalCarTitle">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close dialog">&times;</button>
+
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="modalCarImage" src="" alt="" />
+          <div class="modal-specs" id="modalCarSpecs"></div>
+        </div>
+
+        <div class="modal-body">
+          <p class="eyebrow" id="modalCarCategory"></p>
+          <h3 id="modalCarTitle"></h3>
+
+          <div class="modal-tabs" role="tablist" aria-label="Transaction type">
+            <button type="button" class="modal-tab is-active" data-modal-mode="rent" role="tab">Rent Car</button>
+            <button type="button" class="modal-tab" data-modal-mode="buy" role="tab">Buy Car</button>
+          </div>
+
+          <form id="bookingForm" class="booking-form">
+            <div id="rentFields" class="mode-fields">
+              <div class="field-row">
+                <label>
+                  <span>Pick-up</span>
+                  <input type="date" id="pickupDate" required />
+                </label>
+                <label>
+                  <span>Return</span>
+                  <input type="date" id="returnDate" required />
+                </label>
+              </div>
+            </div>
+
+            <div id="buyFields" class="mode-fields" hidden>
+              <label>
+                <span>Acquisition Option</span>
+                <select id="buyPlan">
+                  <option value="cash">Direct Cash Purchase</option>
+                  <option value="finance">60-Month Financing (20% Down)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                <span>Full Name</span>
+                <input type="text" id="customerName" placeholder="Alex Mercer" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" id="customerEmail" placeholder="alex@example.com" required />
+              </label>
+            </div>
+
+            <div class="price-summary">
+              <span id="summaryLabel">Estimated Total</span>
+              <strong id="summaryAmount">$0</strong>
+            </div>
+
+            <button type="submit" id="submitBookingBtn" class="btn btn-neon btn-full">Confirm Request</button>
+            <p id="formFeedback" class="form-feedback" hidden></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
